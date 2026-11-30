@@ -1,0 +1,34 @@
+.artist-card .art {
+  height: 82px;
+}
+
+.artist-card .orb {
+  width: 84px;
+  height: 84px;
+  top: -30px;
+}
+
+.artist-card .equalizer {
+  bottom: 9px;
+  left: 14px;
+  right: 14px;
+  height: 33px;
+}
+
+.artist-card .artist-info {
+  padding: 10px 14px 11px;
+}
+
+.artist-card .artist-info h3 {
+  font-size: 1.16rem;
+}
+
+.artist-card .artist-info p {
+  margin-top: 4px;
+}
+
+@media (min-width: 950px) {
+  .artist-card .art {
+    height: 96px;
+  }
+}
