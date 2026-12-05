@@ -26,6 +26,23 @@ router = Router()
 PHONE_RE = re.compile(r"^(\+7|8|7)\d{10}$")
 
 
+def ticket_price_for_quantity(quantity: int) -> int:
+    """Цена одного билета при единовременной покупке указанного количества."""
+    if quantity == 1:
+        return 4000
+    if quantity == 2:
+        return 3500
+    if quantity == 3:
+        return 3000
+    if quantity == 4:
+        return 2800
+    return 2500
+
+
+def calculate_total_amount(quantity: int) -> int:
+    return ticket_price_for_quantity(quantity) * quantity
+
+
 def normalize_phone(raw: str) -> str | None:
     phone = re.sub(r"[\s\-()]", "", raw.strip())
     if not PHONE_RE.match(phone):
@@ -167,7 +184,7 @@ async def enter_phone(message: Message, state: FSMContext):
     quantity = data["quantity"]
     ticket_type_id = data["ticket_type_id"]
     ticket_type_name = data["ticket_type_name"]
-    total_amount = settings.TICKET_PRICE * quantity
+    total_amount = calculate_total_amount(quantity)
 
     order_id = await create_order(
         telegram_id=message.from_user.id,
