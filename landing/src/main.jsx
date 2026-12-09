@@ -14,6 +14,38 @@ import './lineup.css'
 
 const reveal = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0 } }
 
+function prepareTelegramWebApp(webApp) {
+  if (!webApp) return
+
+  webApp.ready()
+  webApp.expand()
+
+  // В новых клиентах Telegram разворачиваем Mini App на весь экран.
+  // В старых остаётся безопасный вариант — максимальная высота WebView.
+  if (webApp.isVersionAtLeast?.('8.0') && !webApp.isFullscreen) {
+    webApp.requestFullscreen()
+  }
+}
+
+function loadTelegramWebApp() {
+  if (window.Telegram?.WebApp) {
+    prepareTelegramWebApp(window.Telegram.WebApp)
+    return
+  }
+
+  const isTelegramWebView = /Telegram/i.test(navigator.userAgent) || location.hash.includes('tgWebApp')
+  if (!isTelegramWebView) return
+
+  if (document.querySelector('script[data-telegram-web-app]')) return
+
+  const script = document.createElement('script')
+  script.src = 'https://telegram.org/js/telegram-web-app.js?61'
+  script.async = true
+  script.dataset.telegramWebApp = 'true'
+  script.onload = () => prepareTelegramWebApp(window.Telegram?.WebApp)
+  document.head.append(script)
+}
+
 function CanvasBackground() {
   const canvasRef = useRef(null)
   useEffect(() => {
@@ -57,17 +89,7 @@ function App() {
   const [lang, setLang] = useState('ru'); const t = translations[lang]; const reduced = useReducedMotion()
   const icons = [Disc3, Volume2, Clock3]
   useEffect(() => {
-    const webApp = window.Telegram?.WebApp
-    if (!webApp) return
-
-    webApp.ready()
-    webApp.expand()
-
-    // В новых клиентах Telegram разворачиваем Mini App на весь экран.
-    // В старых остаётся безопасный вариант — максимальная высота WebView.
-    if (webApp.isVersionAtLeast?.('8.0') && !webApp.isFullscreen) {
-      webApp.requestFullscreen()
-    }
+    loadTelegramWebApp()
   }, [])
   return <><CanvasBackground /><div className="page" id="top"><Header {...{ lang, setLang, t }} />
     <main>
