@@ -79,7 +79,13 @@ function Countdown({ label, labels }) {
   return <div className="price-countdown"><p>{label}</p><div className="countdown" aria-label={label}>{values.map((value, index) => <div className="countdown-unit" key={labels[index]}><b>{value}</b><span>{labels[index]}</span></div>)}</div></div>
 }
 
-function BuyButton({ label, className = '' }) { return <a className={`buy-button ${className}`} href={eventConfig.telegramBotUrl} target="_blank" rel="noreferrer"><Send size={18} />{label}</a> }
+function telegramBotLink() {
+  const botName = eventConfig.telegramBotUrl.match(/t\.me\/([^/?#]+)/)?.[1]
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+  return isMobile && botName ? `tg://resolve?domain=${botName}` : eventConfig.telegramBotUrl
+}
+
+function BuyButton({ label, className = '' }) { return <a className={`buy-button ${className}`} href={telegramBotLink()} target="_blank" rel="noreferrer"><Send size={18} />{label}</a> }
 
 function SocialLinks({ className = '', iconSize = 15 }) { return <div className={`social-links ${className}`}>{eventConfig.socials.map((social) => <a key={social.label} href={social.url} target="_blank" rel="noreferrer">{social.icon === 'telegram' ? <Send size={iconSize} /> : <MessageCircle size={iconSize} />}{social.label}</a>)}</div> }
 
