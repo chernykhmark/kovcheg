@@ -32,11 +32,7 @@ def ticket_price_for_quantity(quantity: int) -> int:
         return 4000
     if quantity == 2:
         return 3500
-    if quantity == 3:
-        return 3000
-    if quantity == 4:
-        return 2800
-    return 2500
+    return 3000
 
 
 def calculate_total_amount(quantity: int) -> int:
