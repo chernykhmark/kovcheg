@@ -30,9 +30,7 @@ def ticket_price_for_quantity(quantity: int) -> int:
     """Цена одного билета при единовременной покупке указанного количества."""
     if quantity == 1:
         return 4000
-    if quantity == 2:
-        return 3500
-    return 3000
+    return 3500
 
 
 def calculate_total_amount(quantity: int) -> int:
