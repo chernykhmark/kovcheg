@@ -1,10 +1,9 @@
 .price-countdown > p {
   margin: 20px 0 8px;
   color: #f5f6ff;
-  font-size: .78rem;
+  font-size: clamp(.98rem, 3vw, 1.25rem);
   font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
 }
 
 .price-countdown .countdown {
