@@ -5,11 +5,10 @@ import texts
 
 
 def main_menu() -> ReplyKeyboardMarkup:
-    keyboard = [[KeyboardButton(text=texts.BTN_BUY)]]
-    keyboard.extend([
+    keyboard = [
         [KeyboardButton(text=texts.BTN_MY_TICKETS)],
         [KeyboardButton(text=texts.BTN_ASK)],
-    ])
+    ]
     return ReplyKeyboardMarkup(
         keyboard=keyboard,
         resize_keyboard=True,
