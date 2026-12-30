@@ -73,21 +73,11 @@ async def _start_type_selection(message: Message, state: FSMContext):
     await message.answer(texts.CHOOSE_TYPE, reply_markup=ticket_types_menu(types))
 
 
-# --- Вход в покупку ---
+# --- Обработка устаревшей кнопки покупки у пользователей со старой клавиатурой. ---
 @router.message(F.text == texts.BTN_BUY)
 async def start_purchase(message: Message, state: FSMContext):
     await state.clear()
-    active = await get_active_order(message.from_user.id)
-    if active:
-        if active["screenshot_file_id"]:
-            await state.clear()
-            await message.answer(texts.ORDER_ON_REVIEW, reply_markup=review_pending_menu())
-            return
-        await state.set_state(PurchaseStates.waiting_screenshot)
-        await state.update_data(order_id=active["id"])
-        await message.answer(texts.ORDER_AWAITING_PAYMENT, reply_markup=cancel_flow_menu())
-        return
-    await _start_type_selection(message, state)
+    await message.answer(texts.BUY_AT_DOOR_ONLY, reply_markup=main_menu())
 
 
 # ============================================================
